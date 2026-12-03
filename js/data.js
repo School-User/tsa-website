@@ -43,7 +43,7 @@
 
   $('download').addEventListener('click', function () {
     var s = Progress.load();
-    var theme = ''; try { theme = localStorage.getItem('aiPortal.theme') || 'auto'; } catch (e) { theme = 'auto'; }
+    var theme = ''; try { theme = localStorage.getItem('aiPortal.theme') || 'dark'; } catch (e) { theme = 'dark'; }
     var blob = zip([
       { name: 'progress.json', text: JSON.stringify({ exported: new Date().toISOString(), progress: s, xp: Progress.xp(s), theme: theme, progressCode: Progress.exportCode() }, null, 2) },
       { name: 'README.txt', text: 'AI Lab data export.\nprogress.json is everything this site saved in your browser.\nTo restore it on any device, paste the progressCode into Switch devices on the home page.\n' }
