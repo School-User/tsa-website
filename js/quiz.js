@@ -69,19 +69,20 @@
   }
 
   // Show whether one answer was right, plus the question's explanation.
-  function fillFeedback(feedback, question, chosen) {
+  function fillFeedback(feedback, question, chosen, reveal) {
     var text;
     if (chosen === question.answer) {
       text = 'Correct. ';
     } else {
       text = 'Not quite. ';
-      if (question.options && question.options[question.answer] !== undefined) {
+      if (reveal && question.options && question.options[question.answer] !== undefined) {
         var right = question.options[question.answer];
         // Add a period only if the answer doesn't already end a sentence ("…paragraphs.”).
         text += 'The correct answer is: ' + right + (/[.!?]["”’]?$/.test(right) ? ' ' : '. ');
       }
     }
-    text += question.why || '';
+    // Before a pass, a wrong answer gets a hint to re-read, not the explanation that names the answer.
+    text += (chosen === question.answer || reveal) ? (question.why || '') : 'Re-read the lessons above and try again.';
     // "Correct." or "Not quite." in bold, the explanation in normal text.
     var lead = chosen === question.answer ? 'Correct.' : 'Not quite.';
     feedback.textContent = '';
@@ -171,12 +172,16 @@
       var i;
 
       for (i = 0; i < questions.length; i++) {
+        if (answerOf(fieldsets[i]) === questions[i].answer) correct++;
+      }
+      // Correct answers are revealed only after a passing try; otherwise a failed try would give them away.
+      var reveal = correct >= pass;
+      for (i = 0; i < questions.length; i++) {
         var chosen = answerOf(fieldsets[i]);
-        if (chosen === questions[i].answer) correct++;
-        fillFeedback(feedbacks[i], questions[i], chosen);
-        // Outline the right option green, and a wrong pick red.
+        fillFeedback(feedbacks[i], questions[i], chosen, reveal);
+        // Outline a wrong pick red, and the right option green only when revealing.
         var labels = fieldsets[i].querySelectorAll('label');
-        if (labels[questions[i].answer]) labels[questions[i].answer].classList.add('is-correct');
+        if ((reveal || chosen === questions[i].answer) && labels[questions[i].answer]) labels[questions[i].answer].classList.add('is-correct');
         if (chosen !== questions[i].answer && labels[chosen]) labels[chosen].classList.add('is-wrong');
       }
 
@@ -196,7 +201,7 @@
         ? 'Passed. You earned this module’s badge.'
         : passed
           ? 'Your best score is still ' + best + ' of ' + questions.length + ', so you keep the badge.'
-          : 'Not passed yet. The passing score is ' + pass + ' of ' + questions.length + '. Check the feedback above, then retry.'));
+          : 'Not passed yet. The passing score is ' + pass + ' of ' + questions.length + '. Questions marked wrong are outlined in red. Re-read those lessons, then retry.'));
       result.appendChild(make('p', 'muted',
         'This score is worth ' + (correct * 10) + ' quiz XP (10 per correct answer). Only your best score counts, so a retake adds XP only if it beats your earlier best.'));
       result.appendChild(nextStep(passed));
