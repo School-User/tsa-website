@@ -64,3 +64,4 @@
 
 ## 2026-12-02 late: judge round 3 fixes (Claude Code)
 Codex 124, DeepSeek 136. Fixed: phone module pills in one scrolling row with names; "no server"/"no internet request" wording made precise (data, demos, Reflection PDF); sort practices give a hint before showing the answer; Module 2 prompt checker accepts more natural wording; next-word demo XP needs your own start word; skip link above the sticky header; progress-code placeholder; IBM training-data date (13 May 2025).
+- 2026-12-03 | Claude Code | signed Copyright Checklist scanned to PDF (perspective-corrected photo), Student/Team ID set to WebMaster 2 on both PDFs
