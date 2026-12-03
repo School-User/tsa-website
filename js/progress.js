@@ -199,10 +199,13 @@
     return save(s);
   }
 
+  // The most XP there is: every lesson, a perfect quiz, every practice card and demo (630).
+  var MAX_XP = MODULES.length * (LESSON_IDS.length * LESSON_XP + 5 * QUIZ_XP + PRACTICE_XP) + DEMOS.length * DEMO_XP;
+
   var api = { load: load, completeLesson: completeLesson, submitQuiz: submitQuiz,
               completeDemo: completeDemo, completePractice: completePractice, xp: xp, level: level, badges: badges,
               reset: reset, PASS: PASS, DEMO_XP: DEMO_XP, DEMOS: DEMOS, PRACTICE_XP: PRACTICE_XP,
-              exportCode: exportCode, importCode: importCode };
+              exportCode: exportCode, importCode: importCode, MAX_XP: MAX_XP };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Progress = api;
 })(typeof window !== 'undefined' ? window : globalThis);

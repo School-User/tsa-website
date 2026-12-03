@@ -21,11 +21,12 @@
     if (!Progress || !levelEl) return;
     var s = Progress.load();
     var total = Progress.xp(s);
-    var into = total % 100;
+    var isMax = total >= Progress.MAX_XP;
+    var into = isMax ? 100 : total % 100; // a full bar at the top, like the home page
     var done = (s.demos || []).length;
     levelEl.textContent = Progress.level(s);
     document.getElementById('demo-xp').textContent = total;
-    document.getElementById('demo-next').textContent = (100 - into) + ' XP to next level';
+    document.getElementById('demo-next').textContent = isMax ? 'All XP earned. Great work!' : (100 - into) + ' XP to next level';
     var bar = document.getElementById('demo-xpbar');
     bar.setAttribute('aria-valuenow', into);
     bar.firstElementChild.style.width = into + '%';

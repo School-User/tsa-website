@@ -7,7 +7,7 @@
     { id: 'm3', href: 'module3.html', title: 'Using AI ethically at school', blurb: 'Integrity, privacy, bias, and how to cite and disclose AI use.' },
     { id: 'm4', href: 'module4.html', title: 'Going deeper', blurb: 'Kinds of AI, risks experts name, prompting with examples, and why rules exist.' },
     { id: 'm5', href: 'module5.html', title: 'Building with AI responsibly', blurb: 'The 4Ds, learning to code with AI, checking AI-written code, and your own commitment.' },
-    { id: 'm6', href: 'module6.html', title: 'Coding with AI: hands-on', blurb: 'Ask for code clearly, understand it, find bugs, and run tests and checks.' }
+    { id: 'm6', href: 'module6.html', title: 'Coding with AI, hands-on', blurb: 'Ask for code clearly, understand it, find bugs, and run tests and checks.' }
   ];
   var LESSONS_PER_MODULE = 4;
   var BADGE_NAMES = { m1: 'AI Basics', m2: 'Tool Pro', m3: 'Ethical Thinker', m4: 'Deep Diver', m5: 'Responsible Builder', m6: 'Code Checker', 'reflective-learner': 'Reflective Learner' };
@@ -44,9 +44,7 @@
     var s = Progress.load(), xp = Progress.xp(s), into = xp % 100;
     document.getElementById('level').textContent = Progress.level(s);
     document.getElementById('xp').textContent = xp;
-    // Every lesson, quiz answer, practice card and demo: the most XP there is.
-    var maxXp = MODULES.length * ((LESSONS_PER_MODULE + 5) * 10 + Progress.PRACTICE_XP) + Progress.DEMOS.length * Progress.DEMO_XP;
-    var isMax = xp >= maxXp;
+    var isMax = xp >= Progress.MAX_XP;
     if (isMax) into = 100; // a full bar, not the leftover of the last level
     document.getElementById('next').textContent = isMax ? 'All XP earned. Great work!' : (100 - into) + ' XP to next level';
     var bar = document.getElementById('xpbar');

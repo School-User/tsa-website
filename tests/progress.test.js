@@ -199,4 +199,12 @@ assert.ok(fresh().importCode(demoCode.replace('-', '')), 'missing dash ok');
   const st = memStorage(); st.setItem('aiPortal.v1', JSON.stringify({ lessons: {}, quiz: {}, demos: ['tokens'] }));
   assert.deepStrictEqual(fresh(st).load().practice, [], 'missing practice becomes an empty array');
 }
+// Max XP: finish everything and the total equals MAX_XP (630).
+P.reset();
+['m1','m2','m3','m4','m5','m6'].forEach(function (m) {
+  ['l1','l2','l3','l4'].forEach(function (l) { P.completeLesson(m, l); });
+  P.submitQuiz(m, 5, 5); P.completePractice(m);
+});
+P.DEMOS.forEach(function (d) { P.completeDemo(d); });
+assert.strictEqual(P.MAX_XP, 630); assert.strictEqual(P.xp(P.load()), P.MAX_XP, 'everything done = MAX_XP');
 console.log('progress: all tests passed');
