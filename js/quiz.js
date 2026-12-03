@@ -148,7 +148,7 @@
 
     // What to do after a quiz: read the lessons still unread, or go to the
     // next module once this one is mastered (all lessons read + quiz passed).
-    function nextStep(passed) {
+    function nextStep(passed, thisTry) {
       var progress = store(), read = 0, total = document.querySelectorAll('button[data-lesson]').length;
       try { read = (progress.load().lessons[moduleId] || []).length; } catch (e) { /* no saved progress */ }
       var n = parseInt(moduleId.slice(1), 10);
@@ -159,7 +159,7 @@
       }
       var link = make('a', passed ? 'btn' : 'btn ghost', passed ? (n < 6 ? 'Next: Module ' + (n + 1) : 'Back to your dashboard') : 'Back to your dashboard');
       link.href = passed && n < 6 ? 'module' + (n + 1) + '.html' : 'index.html';
-      if (passed) p.appendChild(make('span', '', 'Module mastered. '));
+      if (passed) p.appendChild(make('span', '', thisTry ? 'Module mastered. ' : 'Your earlier pass still counts, so the module stays mastered. '));
       p.appendChild(link);
       return p;
     }
@@ -195,7 +195,7 @@
       var passed = best >= pass;
 
       result.textContent = '';
-      result.className = 'quiz-result ' + (passed ? 'passed' : 'failed');
+      result.className = 'quiz-result ' + (correct >= pass ? 'passed' : 'failed');
       result.appendChild(make('p', 'quiz-score', correct + ' of ' + questions.length + ' correct'));
       result.appendChild(make('p', '', correct >= pass
         ? 'Passed. You earned this module’s badge.'
@@ -204,7 +204,7 @@
           : 'Not passed yet. The passing score is ' + pass + ' of ' + questions.length + '. Questions marked wrong are outlined in red. Re-read those lessons, then retry.'));
       result.appendChild(make('p', 'muted',
         'This score is worth ' + (correct * 10) + ' quiz XP (10 per correct answer). Only your best score counts, so a retake adds XP only if it beats your earlier best.'));
-      result.appendChild(nextStep(passed));
+      result.appendChild(nextStep(passed, correct >= pass));
 
       alertBox.textContent = '';
       show(alertBox, false);

@@ -470,3 +470,8 @@ main { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
   /* the home illustration shrinks to ~85%, so its labels are drawn larger */
   .hero-art text[font-size="13"] { font-size: 15px; }
 }
+/* phones: the Module 2 prompt-parts diagram gets bigger labels (they fit its boxes; the 4D diagram has less room) */
+@media (max-width: 560px) {
+  .diagram svg[aria-label^="A prompt built"] text[font-size="12"] { font-size: 15px; }
+  .diagram svg[aria-label^="A prompt built"] text[font-size="15"] { font-size: 18px; }
+}
