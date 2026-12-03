@@ -459,3 +459,14 @@ main { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
   .module-nav a:not([aria-current]) .module-nav-label { display: none; }
   .module-nav a { min-width: 2.4rem; text-align: center; }
 }
+/* empty XP bars stay visible on black */
+.progress-bar { background: color-mix(in srgb, var(--silver) 12%, var(--bg)); height: .7rem; }
+/* phones: every module pill keeps its name and the rows wrap; the header scrolls away so the rows don't cover the page */
+@media (max-width: 560px) {
+  header { position: static; }
+  [id] { scroll-margin-top: 1rem; }
+  .module-nav a:not([aria-current]) .module-nav-label { display: inline; }
+  .module-nav a { min-width: 0; font-size: .8rem; padding: .2rem .55rem; }
+  /* the home illustration shrinks to ~85%, so its labels are drawn larger */
+  .hero-art text[font-size="13"] { font-size: 15px; }
+}

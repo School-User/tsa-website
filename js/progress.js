@@ -128,7 +128,7 @@
   }
 
   // ---- Progress code: move progress between devices with no account ----
-  // Format: AIL5- then, per module, one hex digit (which of the 4 lessons are
+  // Format: AIL6- then, per module, one hex digit (which of the 4 lessons are
   // read, as bits) and one quiz score (0-5, or X for "not taken"), then one
   // checksum character that catches typos. AIL5 adds one digit for the demos
   // tried (bits). AIL6 adds two hex digits for the practice cards finished

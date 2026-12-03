@@ -15,7 +15,7 @@
     var next = modes[(modes.indexOf(mode) + 1) % modes.length];
     if (mode === 'dark') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', mode);
-    button.textContent = { light: '☀ Light', dark: '☾ Dark' }[mode];
+    button.textContent = { light: '☀ Theme: Light', dark: '☾ Theme: Dark' }[mode];
     var meta = document.querySelector('meta[name="theme-color"]'); // phone browser bar colour
     if (meta) meta.setAttribute('content', mode === 'light' ? '#f3f2f3' : '#080809');
     button.setAttribute('aria-label', 'Theme: ' + label + '. Activate to switch to ' + next.charAt(0).toUpperCase() + next.slice(1));
