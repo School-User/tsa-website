@@ -47,7 +47,12 @@
         var status = document.getElementById(select.getAttribute('aria-describedby'));
         var answer = select.dataset.answer;
         var correct = select.value === answer;
-        var message = (correct ? 'Correct. ' : 'Try again. ') + answer + '. ' + select.dataset.reason;
+        // A wrong pick gets a hint first; the answer is shown only after a second wrong try.
+        var tries = correct ? 0 : Number(select.dataset.tries || 0) + 1;
+        if (select.value) select.dataset.tries = tries;
+        var message = correct ? 'Correct. ' + answer + '. ' + select.dataset.reason
+          : tries < 2 ? 'Not quite. ' + card.dataset.hint
+          : 'The answer is ' + answer + '. ' + select.dataset.reason;
         feedback(status, select.value ? message : 'Choose an answer first.', correct);
         if (!correct) allRight = false;
       }
@@ -64,10 +69,10 @@
     var boxes = card.querySelectorAll('input');
     // The hints follow the checkbox order and look for common words or phrases.
     var hints = [
-      /\b(act as|you are|pretend to be|tutor|teacher)\b/i,
-      /\b(explain|compare|describe|summarize|contrast|define)\b/i,
-      /\b(studying|learning|grade|biology class|already know|test|quiz)\b/i,
-      /\b(paragraphs?|sentences?|lists?|bullets?|table|comparison)\b/i
+      /\b(act as|acting as|you are|you're|pretend|imagine you|as an?|tutor|teacher|expert|coach|scientist|biologist)\b/i,
+      /\b(explain|compare|describe|summari[sz]e|contrast|define|tell|teach|list|outline|show|give|write|create|make|help|quiz me|break down|walk me)\b/i,
+      /\b(i'?m|i am|my|studying|learning|grade|class|course|school|homework|exam|test|quiz|beginner|already know|high school|freshman|sophomore)\b/i,
+      /\b(paragraphs?|sentences?|lists?|bullets?|bullet points?|points|steps|table|chart|outline|words|examples?|numbered|short|brief|comparison)\b/i
     ];
 
     example.querySelector('p').textContent = document.getElementById('strong-prompt').textContent;

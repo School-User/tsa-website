@@ -241,8 +241,9 @@
   }
 
   document.getElementById('generate').addEventListener('click', function () {
-    award('nextword');
     var typed = cleanWord(seedInput.value);
+    // XP only once the visitor has picked or typed their own start word
+    if (typed && seedInput.value !== seedInput.defaultValue) award('nextword');
     var start = model[typed] ? typed : null;
     var note = '';
 
