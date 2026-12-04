@@ -5,6 +5,14 @@
   var current = document.querySelector('.module-nav [aria-current]');
   var row = current && current.closest('ul');
   if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = current.offsetLeft - row.offsetLeft;
+  // Long pages: a "Back to top" link appears after scrolling down one screen.
+  var top = document.createElement('a');
+  top.href = '#main';
+  top.className = 'to-top';
+  top.textContent = '↑ Top';
+  top.hidden = true;
+  document.body.appendChild(top);
+  window.addEventListener('scroll', function () { top.hidden = window.scrollY < window.innerHeight; }, { passive: true });
   var button = document.querySelector('[data-theme-toggle]');
   if (!button) return;
   var modes = ['dark', 'light'];

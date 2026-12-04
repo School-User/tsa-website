@@ -481,3 +481,8 @@ main { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
 @media (max-width: 560px) {
   .module-nav ul { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 2rem; }
 }
+/* 2026-12-03: "Back to top" link (added by js/theme.js) */
+.to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; padding: .45rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font-size: .85rem; box-shadow: 0 4px 14px rgb(0 0 0 / .35); }
+.to-top[hidden] { display: none; }
+.to-top:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+@media print { .to-top { display: none; } }
