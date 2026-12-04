@@ -486,3 +486,5 @@ main { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
 .to-top[hidden] { display: none; }
 .to-top:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 @media print { .to-top { display: none; } }
+/* 2026-12-03: per-lesson source line */
+.lesson-source { font-size: .9rem; color: var(--soft); margin-top: .6rem; }
