@@ -237,8 +237,8 @@
       var result = 'Test ' + failures.join(', ') + ' failed. ' +
         (cases.length - fixedFailures.length) + ' of ' + cases.length + ' tests passed after the fix.';
       card.querySelector('#bug-results').hidden = false;
-      feedback(status, (correct ? 'Correct prediction. ' : 'Check your prediction. ') + result, correct);
-      finished(card); // running the tests and reading the results finishes this one
+      feedback(status, (correct ? 'Correct prediction. ' : 'Not quite. Pick the test that failed to finish this card. ') + result, correct);
+      if (correct) finished(card); // XP only for a correct prediction; a wrong guess can try again
     }
 
     card.querySelector('#bug-code').textContent = source(averageScore);

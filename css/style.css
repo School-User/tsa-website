@@ -477,3 +477,7 @@ main { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
   .diagram svg[aria-label^="A prompt built"] text[font-size="12"] { font-size: 15px; }
   .diagram svg[aria-label^="A prompt built"] text[font-size="15"] { font-size: 18px; }
 }
+/* 2026-12-03: phones: fade the right edge of the module row so it reads as "scroll for more" */
+@media (max-width: 560px) {
+  .module-nav ul { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 2rem; }
+}
