@@ -192,15 +192,15 @@
 <script>
 const QUESTIONS = [
   {
-    "q": "How are AI, machine learning, and generative AI related?",
+    "q": "Your friend says, “That homework chatbot can’t be machine learning, because it’s generative AI.” What should you tell them?",
     "options": [
-      "AI is one kind of machine learning, and generative AI is a separate field.",
-      "Machine learning is an approach to AI, and many generative tools use it.",
-      "Generative AI and machine learning are two names for the same thing.",
-      "Only machine learning counts as AI; rule-based approaches do not."
+      "They’re right: a tool counts as generative AI or as machine learning, never both.",
+      "They’re right, because machine learning sorts things but never creates content.",
+      "Both can be true: many generative tools are built with machine learning.",
+      "Neither fits: a chatbot follows rules a person wrote, so it is rule-based."
     ],
-    "answer": 1,
-    "why": "Machine learning is part of AI, and many generative tools are built using it."
+    "answer": 2,
+    "why": "The lesson says these ideas overlap: machine learning is part of AI, and many generative AI tools use it. The “never both” answer is tempting, but it treats the categories as separate boxes when one fits inside the other."
   },
   {
     "q": "Which example uses machine learning instead of a fixed rule written by a person?",
@@ -225,15 +225,15 @@ const QUESTIONS = [
     "why": "The model makes an estimate from learned patterns, and that estimate can be wrong."
   },
   {
-    "q": "What is a token in a language model?",
+    "q": "You’re explaining chatbots in a class presentation. Which sentence describes most accurately how a reply is produced?",
     "options": [
-      "A whole word, with punctuation left out.",
-      "A complete message in the conversation.",
-      "A piece of text: a word, part of a word, or punctuation.",
-      "A sentence the model generates all at once."
+      "It picks a next token (a word, part of a word, or punctuation) again and again.",
+      "It predicts the next whole word each time, since every token is one full word of text.",
+      "It writes the whole reply at once and then splits it into tokens to display.",
+      "It finds a full sentence from its training data that matches your question."
     ],
-    "answer": 2,
-    "why": "A token is a unit of text processed by the model and is not always a whole word."
+    "answer": 0,
+    "why": "A language model builds a reply one token at a time, and a token may be a whole word, part of a word, or punctuation. “Next whole word” is the tempting shortcut, but the lesson says predicting the next token is more precise, because tokens are not always whole words."
   },
   {
     "q": "A chatbot confidently gives a date for a recent event and an unfamiliar citation; what should you do?",

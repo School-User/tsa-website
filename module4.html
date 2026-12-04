@@ -136,26 +136,26 @@ const QUESTIONS = [
     "why": "IBM says narrow AI is the only type of AI that exists today; general AI is theoretical."
   },
   {
-    "q": "NIST uses the word “confabulation” for which problem?",
+    "q": "You’re studying from AI-written history notes. One note confidently gives a treaty date that your textbook lists differently. Which NIST risk is this, and what should you do?",
     "options": [
-      "Models using a great deal of electricity.",
-      "Leaking someone's personal information.",
-      "Confidently stated content that is false.",
-      "Outputs that all end up looking the same."
+      "Harmful bias; ask the AI to rewrite the notes in a more neutral style.",
+      "Confabulation; check the date in reliable sources before you study it.",
+      "Data privacy risk; delete the notes so your information is not shared.",
+      "Environmental impact; regenerate the notes less often to save computing."
     ],
-    "answer": 2,
-    "why": "NIST defines confabulation as confidently stated but erroneous or false content."
+    "answer": 1,
+    "why": "NIST calls confidently stated but false content “confabulation,” and the lesson’s response is to check answers. Harmful bias is tempting because it is also a flaw in outputs, but bias is about unfair patterns, and rewording the notes would leave the wrong date in place."
   },
   {
-    "q": "What is few-shot learning in prompting?",
+    "q": "You want an AI to make Spanish review pairs in the form “English word → Spanish word.” Which prompt applies few-shot learning?",
     "options": [
-      "Including a few example inputs and desired outputs in the prompt.",
-      "Asking the same question several times and picking your favorite reply.",
-      "Listing a few example inputs without showing the desired outputs.",
-      "Giving several instructions about the answer format without including examples."
+      "Ask for twenty Spanish review pairs and tell it to keep each one short and clear.",
+      "List three English words and ask it to make twenty more review pairs.",
+      "Give three sample pairs in that form, then ask for twenty more like them.",
+      "Ask for twenty pairs, then regenerate until one set looks right to you."
     ],
-    "answer": 0,
-    "why": "OpenAI describes it as steering a model by including a handful of input/output examples."
+    "answer": 2,
+    "why": "Few-shot learning means putting example inputs and the answers you want into the prompt so the model picks up the pattern. Listing three English words is tempting, but it shows only inputs, not the output you want. Either way, check the translations, since examples steer style but do not guarantee the facts."
   },
   {
     "q": "Why does UNESCO say age limits deserve consideration for generative AI tools?",

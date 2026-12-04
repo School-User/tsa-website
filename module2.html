@@ -68,6 +68,27 @@
     <button class="btn" type="button" data-lesson="l1">Mark as read</button>
   </section>
 
+  <section class="card" aria-labelledby="tool-choice">
+    <h2 id="tool-choice">Choosing the right tool for the task</h2>
+    <p>Different school tasks call for different kinds of AI tools. The table below compares five common tool types. The names are examples, not recommendations, and features change often. Always check your teacher's rules first, and never paste in personal details such as your full name, address, passwords, grades, or health information.</p>
+    <div style="overflow-x: auto" tabindex="0" role="region" aria-label="AI tool comparison table, scrolls sideways on small screens">
+      <table class="map">
+        <caption>AI tool types for common school tasks</caption>
+        <thead>
+          <tr><th scope="col">Tool type</th><th scope="col">Good school use</th><th scope="col">What to check</th><th scope="col">Don't share</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Chat assistant (for example, ChatGPT, Claude, or Gemini)</th><td>Brainstorming essay topics or getting a term explained in simpler words.</td><td>Facts, dates, and quotations against your textbook or a reliable source.</td><td>Personal stories about classmates, login details, or a whole graded assignment you were told to write yourself.</td></tr>
+          <tr><th scope="row">Study or tutor mode (for example, <a href="https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt">ChatGPT study mode</a>)</th><td>Getting hints and practice questions before a test.</td><td>Whether its explanations match your class notes; it can still make mistakes.</td><td>Answers to a live quiz or test, or your student ID.</td></tr>
+          <tr><th scope="row">Writing or grammar checker (for example, the checker in your word processor)</th><td>Finding spelling, grammar, and clarity problems in a draft you wrote.</td><td>That each suggested change keeps your meaning and your own voice.</td><td>Private essays about your health, family, or other people without thinking about who can see the text.</td></tr>
+          <tr><th scope="row">AI search with citations (for example, Perplexity)</th><td>Finding possible sources to start research for a report.</td><td>Open every cited link and confirm the source exists and says what the summary claims.</td><td>Your location or contact details in a search.</td></tr>
+          <tr><th scope="row">Coding assistant (for example, <a href="https://docs.github.com/en/copilot/get-started/best-practices">GitHub Copilot</a>)</th><td>Explaining an error message or suggesting a fix you then test.</td><td>Run the code and test it; <a href="https://docs.github.com/en/copilot/tutorials/review-ai-generated-code">GitHub's review guide</a> says to review AI-written code.</td><td>Passwords, API keys, or a classmate's code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="key"><strong>Key idea:</strong> Match the tool type to the task, check its output in the way that task needs, and keep private information out of every tool.</p>
+  </section>
+
   <section class="card" aria-labelledby="lesson-2">
     <h2 id="lesson-2">Writing a good prompt</h2>
     <p>A prompt is the instruction or question you give an AI tool. A useful prompt tells the tool what you need without sharing private information. This site teaches a simple four-part pattern for a good prompt: role, task, context, and format. The role says who the AI should act as, such as “act as a patient tutor.” The task says what you want the tool to do. Context gives background, such as your course and what you already know. The format describes the shape of the answer, such as a short list or a table.</p>
@@ -143,15 +164,15 @@ const QUESTIONS = [
     "why": "It has all four parts: a role (biology tutor), context (a cell quiz), a specific task (compare two parts), and a format (two short paragraphs)."
   },
   {
-    "q": "An AI says, “The Declaration of Independence was signed in 1876,” but a reliable historical archive says 1776; what should you do?",
+    "q": "You want an AI tool to fix grammar in a personal essay that mentions a classmate's health problem by name; what is the best choice?",
     "options": [
-      "Trust the verified archive and correct the date.",
-      "Use 1876 if the AI repeats it after you ask for a double-check.",
-      "Use 1876 if the AI lists a source, even if you haven’t opened it.",
-      "Leave the date out because the two answers disagree."
+      "Paste the full essay into a chat assistant, since grammar help is allowed.",
+      "Remove or change the classmate's name and private details, then use a grammar checker and review each change.",
+      "Use AI search with citations so the edits come with sources.",
+      "Accept every grammar suggestion without reading it, since the tool is built for grammar."
     ],
-    "answer": 0,
-    "why": "A relevant, reliable source can expose an incorrect AI claim."
+    "answer": 1,
+    "why": "A grammar checker fits the task, but private details about other people should stay out, and each suggestion still needs your review."
   },
   {
     "q": "An AI gives you a quotation and a link to an article; what is the best next step?",
@@ -176,15 +197,15 @@ const QUESTIONS = [
     "why": "A hint lets you practice the reasoning while getting help when you need it."
   },
   {
-    "q": "Which task suits a coding helper?",
+    "q": "You need sources for a history essay; which tool type fits best, and what should you check?",
     "options": [
-      "Suggesting an explanation for an error in your code.",
-      "Confirming a fix by reading the suggested code alone.",
-      "Replacing your own test run with a walkthrough of the code.",
-      "Deciding whether code is ready to use based on how clear its comments are."
+      "AI search with citations; open each cited link and confirm it says what the summary claims.",
+      "A chat assistant; ask it to list sources and use the titles it gives.",
+      "A grammar checker; it will flag any facts that are wrong.",
+      "AI search with citations; if a link opens, the source supports the claim."
     ],
     "answer": 0,
-    "why": "A coding helper can suggest explanations, but its suggestions still need review and testing."
+    "why": "AI search can point you to sources, but you still need to open them and confirm they support the claim."
   }
 ];
 Quiz.mount(document.getElementById('quiz'), 'm2', QUESTIONS);

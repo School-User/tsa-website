@@ -179,6 +179,32 @@
     card.querySelector('#check-privacy-choice').addEventListener('click', checkChoice);
   }
 
+  // Each step is a fieldset with data-answer; a right answer reveals the next step.
+  function initScenario(card) {
+    var steps = card.querySelectorAll('fieldset');
+    var done = card.querySelector('#scenario-done');
+
+    function checkStep(i) {
+      var step = steps[i];
+      var status = step.querySelector('.quiz-feedback');
+      var answer = step.querySelector('input:checked');
+      if (!answer) {
+        feedback(status, 'Choose an answer first.', false);
+        return;
+      }
+      var correct = answer.value === step.dataset.answer;
+      feedback(status, (correct ? 'Correct. ' : 'Not quite. ') + answer.dataset.why, correct);
+      if (!correct) return;
+      var next = steps[i + 1] || done; // after the last step, show the disclosure
+      next.hidden = false;
+      if (next === done) finished(card);
+    }
+
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].querySelector('button').addEventListener('click', checkStep.bind(null, i));
+    }
+  }
+
   function averageScore(scores) {
     var total = 0;
     for (var i = 0; i < scores.length; i++) {
@@ -258,6 +284,7 @@
   initActivity('sort-practice', initSort);
   initActivity('prompt-practice', initPrompt);
   initActivity('privacy-practice', initPrivacy);
+  initActivity('scenario-practice', initScenario);
   initActivity('flashcard-practice', initFlashcards);
   initActivity('skills-practice', initSort);
   initActivity('bug-practice', initBug);

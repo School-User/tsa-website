@@ -132,6 +132,46 @@
     <button class="btn" type="button" data-lesson="l4">Mark as read</button>
   </section>
 
+  <section class="card activity" id="scenario-practice" aria-labelledby="scenario-title">
+    <h2 id="scenario-title">History essay scenario</h2>
+    <p>You have a history essay on the civil rights movement. Your teacher's policy: AI is allowed for brainstorming, but not for writing paragraphs.</p>
+
+    <fieldset data-answer="angles">
+      <legend>1. Which request follows the policy?</legend>
+      <div class="quiz-options">
+        <label><input type="radio" name="scenario-1" value="angles" data-why="Asking for essay angles is brainstorming, which the policy allows."> “Suggest three possible angles for an essay on the civil rights movement.”</label>
+        <label><input type="radio" name="scenario-1" value="intro" data-why="Writing the intro is writing a paragraph, which the policy does not allow."> “Write the introduction paragraph for my essay on the civil rights movement.”</label>
+      </div>
+      <button class="btn" type="button">Check answer</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </fieldset>
+
+    <fieldset data-answer="id" hidden>
+      <legend>2. Which detail should NOT go into the chat?</legend>
+      <div class="quiz-options">
+        <label><input type="radio" name="scenario-2" value="topic" data-why="The essay topic is general and does not identify you."> The essay topic: the civil rights movement.</label>
+        <label><input type="radio" name="scenario-2" value="id" data-why="Your full name, school, and student ID together identify you, so leave them out."> Your full name, school, and student ID.</label>
+      </div>
+      <button class="btn" type="button">Check answer</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </fieldset>
+
+    <fieldset data-answer="check" hidden>
+      <legend>3. The AI says a famous march happened on a specific date. What do you do?</legend>
+      <div class="quiz-options">
+        <label><input type="radio" name="scenario-3" value="use" data-why="AI can state wrong facts confidently, so a date needs checking first."> Use the date; the AI sounded sure.</label>
+        <label><input type="radio" name="scenario-3" value="check" data-why="Check the date in your textbook or another credible source, then cite that source."> Check it in your textbook or another credible source before using it.</label>
+      </div>
+      <button class="btn" type="button">Check answer</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </fieldset>
+
+    <div id="scenario-done" hidden>
+      <h3>4. Write your disclosure</h3>
+      <p class="activity-example">“I used ChatGPT to brainstorm three possible essay angles; I chose one and wrote and checked everything myself.”</p>
+    </div>
+  </section>
+
   <h2 id="quiz-h">Check your understanding</h2>
   <div id="quiz"></div>
   <noscript><p class="try">The quiz and practice activity need JavaScript. Turn it on in your browser to take them; the lessons above work without it.</p></noscript>
@@ -177,15 +217,15 @@ const QUESTIONS = [
     "why": "AI output can reflect biased patterns and should be checked against other information."
   },
   {
-    "q": "Your teacher bans AI for an essay, but you plan to disclose that AI wrote it. Is this okay?",
+    "q": "Your teacher allows AI for brainstorming only. While brainstorming, a chatbot gives you a quote it says is from a 1963 speech. What should you do?",
     "options": [
-      "Yes, if you wrote the outline before asking AI to draft the essay.",
-      "No, because disclosure does not make a prohibited use allowed.",
-      "Yes, if you rewrite the generated essay in your own words.",
-      "Yes, if you include the prompt and model name in the disclosure."
+      "Paste the quote into your essay, since brainstorming was allowed.",
+      "Find the quote in a credible source, cite that source, and disclose the brainstorming.",
+      "Ask the chatbot to write a paragraph around the quote, then disclose it.",
+      "Use the quote without a citation because the AI found it."
     ],
     "answer": 1,
-    "why": "Honesty about AI use does not replace following the assignment's rules."
+    "why": "AI can invent quotes, so verify and cite the real source; disclosure does not make AI-written paragraphs allowed."
   },
   {
     "q": "Your teacher allows AI brainstorming and asks for a disclosure. You used ChatGPT to generate topic ideas and chose one yourself. Which note is most accurate?",

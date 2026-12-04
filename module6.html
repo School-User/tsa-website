@@ -166,26 +166,26 @@ const QUESTIONS = [
     "why": "An AI tool may give you a list of suggestions. Ask for edits if you want it to make changes."
   },
   {
-    "q": "A function runs without errors but gives the wrong answer. What kind of error is this?",
+    "q": "Your AI-written toSeconds function runs with no errors, but toSeconds(2) prints 2000 instead of 120. What is the best next step?",
     "options": [
-      "A syntax error",
-      "A network error",
-      "A logic error",
-      "A compile-time error"
-    ],
-    "answer": 2,
-    "why": "MDN describes logic errors as code that runs but does the wrong thing."
-  },
-  {
-    "q": "What is a breakpoint?",
-    "options": [
-      "A message in the console that tells you where an error happened.",
-      "A place where the code stops so you can look at its state.",
-      "A command that prints a variable’s value while the code keeps running.",
-      "A place where execution starts over so you can rerun the whole program."
+      "Treat it as a syntax error and search the code for the typo the browser flagged.",
+      "Treat it as a logic error and print values with console.log() to trace it.",
+      "Ask the AI for a new version and use it if it runs without any errors.",
+      "Keep it, because code that runs without errors is working correctly."
     ],
     "answer": 1,
-    "why": "A breakpoint is a point where execution stops so you can examine the environment's current state."
+    "why": "Code that runs but does the wrong thing has a logic error, and printing values with console.log() shows where it goes wrong. A syntax error is tempting because something is broken, but syntax errors come from code written incorrectly, and here the browser flagged nothing."
+  },
+  {
+    "q": "Your averaging function returns the wrong number. You want to see the value of every variable at the moment just before it returns. Which step fits best?",
+    "options": [
+      "Wait for the console to report an error on that line.",
+      "Ask the AI to rewrite the function, then run it once again.",
+      "Delete the failing test so the other checks can pass.",
+      "Set a breakpoint there in the browser’s developer tools."
+    ],
+    "answer": 3,
+    "why": "A breakpoint stops the code at a point so you can look at its state, which is exactly what you need here. Waiting for a console error is tempting, but a logic error runs without errors, so the console may report nothing."
   },
   {
     "q": "An AI suggests installing a package you have never heard of. What does GitHub's guidance say to do?",
