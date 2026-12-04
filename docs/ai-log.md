@@ -68,3 +68,4 @@ Codex 124, DeepSeek 136. Fixed: phone module pills in one scrolling row with nam
 - 2026-12-03 | Claude Code | judge round 4 (Codex 134, DeepSeek 137): Previous-module links on modules 2-6, phone module row fades at the right edge to show it scrolls, Module 6 bug practice gives XP only for a correct prediction
 - 2026-12-03 | Claude Code (3 subagents, reviewed by Claude Code) | judge round 5 (Codex 124, DeepSeek 143) fixes: Module 2 'Choosing the right tool for the task' comparison table; Module 3 multi-step history-essay scenario card (initScenario in js/activities.js); 9 recall quiz questions across modules 1-6 replaced with scenario questions
 - 2026-12-03 | Claude Code (+1 subagent) | back-to-top link (js/theme.js), hero label 'It answers with', practice XP wording, per-lesson Source links in Modules 4-5 (anchors on reference.html)
+- 2026-12-03 | Claude Code | Source lines on every lesson (matched by URL to reference.html ids), no-JS fallbacks on home/demos/data
